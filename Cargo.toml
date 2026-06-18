@@ -1,0 +1,67 @@
+[package]
+name = "clipjar"
+version = "1.2.0"
+edition = "2021"
+description = "Clipjar - Windows 剪切板管理器"
+authors = ["Clipjar Team"]
+
+[dependencies]
+# GUI
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow"] }
+egui_extras = { version = "0.29", features = ["image", "file"] }
+
+# System Tray
+tray-icon = "0.19"
+
+# Clipboard
+arboard = { version = "3", features = ["image-data"] }
+
+# Windows API
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_LibraryLoader",
+    "Win32_System_DataExchange",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_System_Com",
+] }
+
+# Storage
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Registry
+winreg = "0.52"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Image
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+# Search
+fuzzy-matcher = "0.3"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utils
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+dirs = "5"
+sha2 = "0.10"
+crossbeam-channel = "0.5"
+global-hotkey = "0.8.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

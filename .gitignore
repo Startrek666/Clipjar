@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target
+
+# Backup / editor files
+**/*.rs.bk
+*.swp
+*~
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Local screenshots / scratch
+/_*.png
